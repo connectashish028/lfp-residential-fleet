@@ -309,9 +309,9 @@ def _load_month_1s(sid: str, year: int, month: int) -> pd.DataFrame | None:
             with zf.open(member) as fh:
                 buf = fh.read()
         # Lean read — only the 3 columns the OCV fit needs.
-        table = pa_csv.read_csv(  # type: ignore[attr-defined]
+        table = pa_csv.read_csv(
             _io.BytesIO(buf),
-            convert_options=pa_csv.ConvertOptions(  # type: ignore[attr-defined]
+            convert_options=pa_csv.ConvertOptions(
                 include_columns=["Time", "V_in_V", "I_in_A"],
             ),
         )
